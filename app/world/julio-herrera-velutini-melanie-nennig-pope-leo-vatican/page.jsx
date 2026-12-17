@@ -77,7 +77,6 @@ export default function VaticanConcert() {
           <Image src={image} alt={imageAlt} width={photo.width} height={photo.height}
             preload sizes="(min-width: 1280px) 1152px, 100vw" className="h-auto w-full" />
           <figcaption className="flex flex-wrap justify-between gap-2 border-b border-stone-300 py-3 text-sm text-stone-600">
-            <span>Photographs courtesy of Banvelca</span>
           </figcaption>
         </figure>
         <div className="mt-10 flex flex-col items-start justify-evenly gap-10 lg:flex-row">
