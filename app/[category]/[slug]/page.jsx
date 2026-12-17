@@ -1,3 +1,5 @@
+import PopularPosts from "@/app/components/PopularPosts";
+import ArticleSources from "@/app/components/ArticleSources";
 import Script from "next/script";
 import RelatedArticles from "@/app/components/RelatedArticles";
 import details from "../../../data/details.json";
@@ -83,13 +85,6 @@ export default async function ArticlePage({ params }) {
   const related = details.articles
     .filter(a => a.category === article.category && a.slug !== article.slug)
     .slice(0, 4);
-
-  // POPULAR POSTS — exclude related articles
-  const relatedSlugs = related.map(a => a.slug);
-  const popularPosts = details.articles
-    .filter(a => a.category !== article.category && a.slug !== article.slug && !relatedSlugs.includes(a.slug) && !a.name)
-    .sort((a, b) => new Date(b.date) - new Date(a.date))
-    .slice(3, 9);
 
   // FORMAT ARTICLE DATE
   const formattedDate = new Date(article.date).toLocaleDateString("en-US", {
@@ -270,74 +265,37 @@ export default async function ArticlePage({ params }) {
             </div>
 
           {/* ARTICLE CONTENT */}
-          <div
-            className="prose max-w-none text-lg md:text-md pb-16 w-full lg:w-[650px] lg:order-2
+          <div className="order-2 w-full min-w-0 lg:max-w-[650px]">
+            <div
+              className="prose max-w-none text-lg md:text-md [&_a]:underline [&_a]:underline-offset-4
 
-              /* Heading spacing */
-              [&_h1]:pt-6 [&_h1]:pb-3 
-              [&_h2]:pt-5 [&_h2]:pb-2 
-              [&_h3]:pt-4 [&_h3]:pb-2
-              [&_h4]:pt-3 [&_h4]:pb-1
+                /* Heading spacing */
+                [&_h1]:pt-6 [&_h1]:pb-3
+                [&_h2]:pt-5 [&_h2]:pb-2
+                [&_h3]:pt-4 [&_h3]:pb-2
+                [&_h4]:pt-3 [&_h4]:pb-1
 
-              /* Force strong, readable headings */
-              [&_h2]:font-bold [&_h2]:text-2xl [&_h2]:leading-snug
-              [&_h3]:font-bold [&_h3]:text-xl [&_h3]:leading-snug
-              [&_h4]:font-bold [&_h4]:text-md [&_h4]:leading-snug
+                /* Force strong, readable headings */
+                [&_h2]:font-bold [&_h2]:text-2xl [&_h2]:leading-snug
+                [&_h3]:font-bold [&_h3]:text-xl [&_h3]:leading-snug
+                [&_h4]:font-bold [&_h4]:text-md [&_h4]:leading-snug
 
-              /* Paragraph spacing */
-              [&_p]:pt-4 [&_p]:pb-2
+                /* Paragraph spacing */
+                [&_p]:pt-4 [&_p]:pb-2
 
-              /* LIST */
-              [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:my-4
-              [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:my-4
-              [&_li]:my-2 [&_li]:leading-relaxed
+                /* LIST */
+                [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:my-4
+                [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:my-4
+                [&_li]:my-2 [&_li]:leading-relaxed
 
-              /* UNDERLINE */
-              [&_u]:underline [&_u]:decoration-1 [&_u]:underline-offset-2
-            "
-            dangerouslySetInnerHTML={{ __html: article.content }}
-          />
-          {/* RIGHT POPULAR POSTS */}
-            <div className="lg:w-[300px] w-full border border-gray-200 p-5 h-fit lg:sticky top-16 lg:order-3 order-3">
-            <h2 className="text-lg font-bold uppercase text-red-500 mb-5">Popular Posts</h2>
-
-            <ul className="flex flex-col gap-5">
-              {popularPosts.map((p, i) => {
-                const pAuthor = details.authors.find(a => a.id === p.authorId);
-
-                return (
-                  <li key={i} className="list-none">
-                    <Link href={`/${p.category}/${p.slug}`} title={p.title} className="flex gap-4 items-start group">
-
-                      <img
-                        src={p.image}
-                        alt={p.title}
-                        title={p.title}
-                        className="w-20 h-20 object-cover shadow-md shrink-0"
-                        loading="lazy"
-                      />
-
-                      <div className="flex flex-col">
-                        <p className="text-sm font-semibold group-hover:text-red-500">
-                          {p.title}
-                        </p>
-
-                        <span className="text-xs font-bold uppercase text-red-500 hover:text-black">
-                          {pAuthor?.name || "Unknown Author"}
-                        </span>
-
-                        <span className="text-[11px] uppercase text-zinc-600 mt-1">
-                          {p.date}
-                        </span>
-                      </div>
-
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
+                /* UNDERLINE */
+                [&_u]:underline [&_u]:decoration-1 [&_u]:underline-offset-2
+              "
+              dangerouslySetInnerHTML={{ __html: article.content }}
+            />
+            <ArticleSources content={article.content} />
           </div>
-
+          <PopularPosts article={article} />
         </div>
 
         <RelatedArticles articles={related} category={article.category} />

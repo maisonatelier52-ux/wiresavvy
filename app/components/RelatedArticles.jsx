@@ -1,5 +1,3 @@
-"use client";
-
 import Link from "next/link";
 
 export default function RelatedArticles({ articles }) {
@@ -18,7 +16,7 @@ export default function RelatedArticles({ articles }) {
 
       {/* HEADER */}
       <div className="mb-6 px-2">
-        <h3 className="text-2xl font-bold text-red-500 uppercase">
+        <h3 className="text-2xl font-bold text-[var(--accent,#dc2626)] uppercase">
           Related Articles
         </h3>
       </div>
@@ -41,11 +39,11 @@ export default function RelatedArticles({ articles }) {
                   />
                 )}
 
-                <p className="text-xs font-bold text-red-500 uppercase mt-3">
+                <p className="text-xs font-bold text-[var(--accent,#dc2626)] uppercase mt-3">
                   {post.category}
                 </p>
 
-                <h2 className="text-lg font-bold mt-1 line-clamp-3 group-hover:text-red-500 transition-colors">
+                <h2 className="text-lg font-bold mt-1 line-clamp-3 group-hover:text-[var(--accent,#dc2626)] transition-colors">
                   {post.title}
                 </h2>
               </div>
